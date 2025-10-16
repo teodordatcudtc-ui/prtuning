@@ -59,10 +59,13 @@ export default function HeroSection() {
               <Phone className="w-4 h-4 mr-2 group-hover:animate-pulse" />
               Sună Acum
             </a>
-            <button className="btn-secondary text-base px-6 py-3 group inline-flex items-center">
+            <a 
+              href="/contact" 
+              className="btn-secondary text-base px-6 py-3 group inline-flex items-center"
+            >
               <Calendar className="w-4 h-4 mr-2 group-hover:animate-bounce" />
               Programează-te
-            </button>
+            </a>
           </div>
 
           {/* Stats */}
@@ -102,10 +105,13 @@ export default function HeroSection() {
             <Phone className="w-5 h-5" />
             <span className="text-xs font-medium">Sună</span>
           </a>
-          <button className="flex flex-col items-center space-y-1 text-pr-turquoise">
+          <a 
+            href="/contact" 
+            className="flex flex-col items-center space-y-1 text-pr-turquoise"
+          >
             <Calendar className="w-5 h-5" />
             <span className="text-xs font-medium">Programează</span>
-          </button>
+          </a>
           <a 
             href="https://www.google.com/maps/search/?api=1&query=Drumul+Fermei+123+Popești-Leordeni"
             target="_blank"
