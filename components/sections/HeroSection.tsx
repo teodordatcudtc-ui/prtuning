@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { ChevronDown, Play, Phone, Calendar, Zap, Settings, Search } from 'lucide-react'
+import { ChevronDown, Play, Phone, Calendar } from 'lucide-react'
 import EngineScan from '@/components/EngineScan'
 
 export default function HeroSection() {
@@ -49,44 +49,6 @@ export default function HeroSection() {
             </p>
           </div>
 
-          {/* Service preview images */}
-          <div className="mb-8 max-w-4xl mx-auto">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="aspect-video bg-pr-subtle/30 rounded-xl overflow-hidden border border-pr-neutral/20 group hover:border-pr-orange/50 transition-colors duration-300">
-                <div className="w-full h-full flex items-center justify-center">
-                  <div className="text-center">
-                    <div className="w-12 h-12 mx-auto mb-2 bg-pr-orange/20 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                      <Zap className="w-6 h-6 text-pr-orange" />
-                    </div>
-                    <p className="text-pr-neutral/60 text-sm font-medium">Chiptuning</p>
-                    <p className="text-pr-neutral/40 text-xs">+25% Putere</p>
-                  </div>
-                </div>
-              </div>
-              <div className="aspect-video bg-pr-subtle/30 rounded-xl overflow-hidden border border-pr-neutral/20 group hover:border-pr-turquoise/50 transition-colors duration-300">
-                <div className="w-full h-full flex items-center justify-center">
-                  <div className="text-center">
-                    <div className="w-12 h-12 mx-auto mb-2 bg-pr-turquoise/20 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                      <Settings className="w-6 h-6 text-pr-turquoise" />
-                    </div>
-                    <p className="text-pr-neutral/60 text-sm font-medium">DPF/EGR</p>
-                    <p className="text-pr-neutral/40 text-xs">Curățare</p>
-                  </div>
-                </div>
-              </div>
-              <div className="aspect-video bg-pr-subtle/30 rounded-xl overflow-hidden border border-pr-neutral/20 group hover:border-pr-orange/50 transition-colors duration-300">
-                <div className="w-full h-full flex items-center justify-center">
-                  <div className="text-center">
-                    <div className="w-12 h-12 mx-auto mb-2 bg-pr-orange/20 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                      <Search className="w-6 h-6 text-pr-orange" />
-                    </div>
-                    <p className="text-pr-neutral/60 text-sm font-medium">Diagnoză</p>
-                    <p className="text-pr-neutral/40 text-xs">OBD Scan</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
 
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
