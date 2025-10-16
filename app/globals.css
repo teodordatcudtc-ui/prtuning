@@ -1,0 +1,184 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Oswald:wght@300;400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    font-family: var(--font-body);
+    line-height: 1.6;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-pr-orange hover:bg-pr-orange/90 text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300 uppercase tracking-wider transform hover:scale-105 hover:shadow-lg hover:shadow-pr-orange/25;
+  }
+  
+  .btn-secondary {
+    @apply bg-transparent border-2 border-pr-orange text-pr-orange hover:bg-pr-orange hover:text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300 uppercase tracking-wider;
+  }
+  
+  .btn-outline {
+    @apply border-2 border-pr-turquoise text-pr-turquoise hover:bg-pr-turquoise hover:text-pr-dark font-semibold py-3 px-6 rounded-lg transition-all duration-300 uppercase tracking-wider;
+  }
+  
+  .card {
+    @apply bg-pr-subtle/50 backdrop-blur-sm border border-pr-subtle rounded-xl p-6 transition-all duration-300 hover:bg-pr-subtle/70 hover:border-pr-orange/30;
+  }
+  
+  .section-padding {
+    @apply py-16 px-4 sm:px-6 lg:px-8;
+  }
+  
+  .container-custom {
+    @apply max-w-7xl mx-auto;
+  }
+  
+  .text-gradient {
+    @apply bg-gradient-to-r from-pr-orange to-pr-turquoise bg-clip-text text-transparent;
+  }
+  
+  .glow-effect {
+    @apply relative before:absolute before:inset-0 before:rounded-lg before:bg-gradient-to-r before:from-pr-orange before:to-pr-turquoise before:opacity-0 before:transition-opacity before:duration-300 hover:before:opacity-20;
+  }
+  
+  .flip-card {
+    @apply relative w-full h-64 perspective-1000;
+  }
+  
+  .flip-card-inner {
+    @apply relative w-full h-full text-center transition-transform duration-700 transform-style-preserve-3d;
+  }
+  
+  .flip-card:hover .flip-card-inner {
+    @apply rotate-y-180;
+  }
+  
+  /* Mobile touch support for flip cards */
+  @media (hover: none) and (pointer: coarse) {
+    .flip-card:active .flip-card-inner {
+      @apply rotate-y-180;
+    }
+  }
+  
+  .flip-card-front,
+  .flip-card-back {
+    @apply absolute w-full h-full backface-hidden rounded-lg;
+  }
+  
+  .flip-card-back {
+    @apply rotate-y-180;
+  }
+  
+  .scan-line {
+    @apply absolute top-0 left-0 w-full h-0.5 bg-gradient-to-r from-transparent via-pr-orange to-transparent opacity-0;
+  }
+  
+  .scan-line.active {
+    @apply opacity-100 animate-scan;
+  }
+  
+  .turbine-spinner {
+    @apply w-12 h-12 border-4 border-pr-orange/20 border-t-pr-orange rounded-full animate-spin-slow;
+  }
+  
+  .sticky-mobile-bar {
+    @apply fixed bottom-0 left-0 right-0 bg-pr-dark/95 backdrop-blur-md border-t border-pr-orange/20 z-50 lg:hidden;
+  }
+  
+  .hero-bg {
+    background: linear-gradient(135deg, #0B0E13 0%, #1a1f2e 50%, #0B0E13 100%);
+  }
+  
+  .engine-pattern {
+    background-image: 
+      radial-gradient(circle at 25% 25%, #FF6A00 2px, transparent 2px),
+      radial-gradient(circle at 75% 75%, #2EC4B6 1px, transparent 1px);
+    background-size: 50px 50px;
+    opacity: 0.1;
+  }
+}
+
+@layer utilities {
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+  
+  .transform-style-preserve-3d {
+    transform-style: preserve-3d;
+  }
+  
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+  
+  .rotate-y-180 {
+    transform: rotateY(180deg);
+  }
+  
+  .text-shadow {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  }
+  
+  .text-shadow-lg {
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.7);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B0E13;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #FF6A00;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #e55a00;
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Focus styles for accessibility */
+*:focus {
+  outline: 2px solid #FF6A00;
+  outline-offset: 2px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .btn-primary {
+    @apply border-2 border-white;
+  }
+  
+  .card {
+    @apply border-2 border-pr-neutral;
+  }
+}
